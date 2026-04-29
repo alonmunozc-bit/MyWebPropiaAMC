@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alonso Muñoz | Portafolio</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Vue 3 CDN -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<!-- Icons -->
+<script src="https://unpkg.com/@iconify/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+</style>
+
+</head>
+
+<body class="bg-gray-950 text-gray-200">
+
+<div id="app">
+
+<!-- NAVBAR -->
+
+<nav class="fixed w-full bg-gray-900/80 backdrop-blur z-50 border-b border-gray-800">
+
+<div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+
+<h1 class="font-bold text-xl text-white">
+{{ profile.name }}
+</h1>
+
+<div class="space-x-6 hidden md:block">
+
+<a v-for="link in nav"
+:href="link.href"
+class="hover:text-indigo-400 transition">
+
+{{ link.name }}
+
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="min-h-screen flex items-center justify-center px-6">
+
+<div class="max-w-6xl grid md:grid-cols-2 gap-12 items-center">
+
+<div>
+
+<h1 class="text-5xl font-bold mb-6">
+
+Hola, soy  
+<span class="text-indigo-400">{{ profile.name }}</span>
+
+</h1>
+
+<p class="text-gray-400 mb-6 leading-relaxed">
+
+Idealista, creativo y explorador del mundo tecnológico.  
+Me apasiona escribir historias, crear ideas y combinar arte con programación.
+
+</p>
+
+<div class="flex gap-4">
+
+<a href="#skills"
+class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 rounded-lg transition">
+
+Habilidades
+
+</a>
+
+<a href="#about"
+class="px-6 py-3 border border-gray-700 hover:border-indigo-400 rounded-lg transition">
+
+Sobre mí
+
+</a>
+
+</div>
+
+</div>
+
+<div class="flex justify-center">
+
+<img
+:src="profile.photo"
+alt="Foto Alonso Muñoz"
+class="w-72 h-72 object-cover rounded-full border-4 border-indigo-500 shadow-xl">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SOBRE MI -->
+
+<section id="about" class="py-24 bg-gray-900 px-6">
+
+<div class="max-w-5xl mx-auto text-center">
+
+<h2 class="text-3xl font-bold mb-6">
+
+Sobre mí
+
+</h2>
+
+<p class="text-gray-400 leading-relaxed max-w-3xl mx-auto">
+
+Soy una persona creativa con interés tanto en el arte como en la tecnología.
+Disfruto imaginar historias, crear universos y escribir cómics mientras también
+exploro el mundo de la programación, especialmente con Python y sistemas Linux.
+
+Me motiva aprender constantemente y desarrollar ideas que mezclen creatividad,
+narrativa y tecnología.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- HABILIDADES -->
+
+<section id="skills" class="py-24 px-6">
+
+<div class="max-w-6xl mx-auto">
+
+<h2 class="text-3xl font-bold text-center mb-16">
+
+Habilidades
+
+</h2>
+
+<div class="grid md:grid-cols-4 gap-8">
+
+<div
+v-for="skill in skills"
+class="bg-gray-900 p-8 rounded-xl border border-gray-800 hover:border-indigo-500 transition text-center">
+
+<iconify-icon
+:icon="skill.icon"
+width="40"
+class="mb-4 text-indigo-400">
+</iconify-icon>
+
+<h3 class="font-semibold text-lg mb-2">
+
+{{ skill.name }}
+
+</h3>
+
+<p class="text-gray-400 text-sm">
+
+{{ skill.desc }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LOGROS -->
+
+<section class="py-24 bg-gray-900 px-6">
+
+<div class="max-w-5xl mx-auto">
+
+<h2 class="text-3xl font-bold text-center mb-16">
+
+Logros
+
+</h2>
+
+<div class="space-y-8">
+
+<div
+v-for="ach in achievements"
+class="border border-gray-800 rounded-xl p-6 hover:border-indigo-500 transition">
+
+<h3 class="font-semibold text-lg mb-2">
+
+{{ ach.title }}
+
+</h3>
+
+<p class="text-gray-400">
+
+{{ ach.desc }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- IDENTIDAD CREATIVA -->
+
+<section class="py-24 px-6">
+
+<div class="max-w-5xl mx-auto text-center">
+
+<h2 class="text-3xl font-bold mb-6">
+
+Creatividad y narrativa
+
+</h2>
+
+<p class="text-gray-400 leading-relaxed">
+
+Me gusta imaginar mundos, personajes e historias.  
+El dibujo y la escritura de cómics son formas de expresar ideas,
+explorar conceptos y construir universos propios.
+
+Creo que la creatividad es una herramienta poderosa para comunicar
+y dar vida a nuevas perspectivas.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- LADO TECNICO -->
+
+<section class="py-24 bg-gray-900 px-6">
+
+<div class="max-w-5xl mx-auto text-center">
+
+<h2 class="text-3xl font-bold mb-6">
+
+Tecnología
+
+</h2>
+
+<p class="text-gray-400 leading-relaxed">
+
+Además de la creatividad, también disfruto explorar el mundo técnico.
+Trabajo con Python y utilizo Linux como entorno para aprender,
+experimentar y desarrollar nuevas habilidades tecnológicas.
+
+Combinar creatividad y tecnología es parte de mi visión de crecimiento.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="py-24 text-center px-6">
+
+<h2 class="text-3xl font-bold mb-6">
+
+¿Quieres colaborar conmigo?
+
+</h2>
+
+<p class="text-gray-400 mb-8">
+
+Siempre estoy abierto a nuevas ideas, proyectos creativos
+y oportunidades de aprendizaje.
+
+</p>
+
+<button
+class="px-8 py-4 bg-indigo-500 hover:bg-indigo-600 rounded-xl transition">
+
+Contactar
+
+</button>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="border-t border-gray-800 py-8 text-center text-gray-500">
+
+© {{ new Date().getFullYear() }} {{ profile.name }}
+
+</footer>
+
+</div>
+
+<script>
+
+const { createApp } = Vue
+
+createApp({
+
+data(){
+
+return{
+
+profile:{
+name:"Alonso Muñoz",
+photo:"file:///C:/Users/0000a/Downloads/1000035590.jpg"
+},
+
+nav:[
+{name:"Sobre mí",href:"#about"},
+{name:"Habilidades",href:"#skills"}
+],
+
+skills:[
+
+{
+name:"Dibujo",
+icon:"mdi:pencil",
+desc:"Expresión visual y creatividad artística."
+},
+
+{
+name:"Escritura de Comics",
+icon:"mdi:book-open-page-variant",
+desc:"Creación de historias y universos narrativos."
+},
+
+{
+name:"Python",
+icon:"mdi:language-python",
+desc:"Programación y resolución de problemas."
+},
+
+{
+name:"Linux",
+icon:"mdi:linux",
+desc:"Uso de sistemas y herramientas de desarrollo."
+}
+
+],
+
+achievements:[
+
+{
+title:"Concurso de salud bucal",
+desc:"Ganador de un concurso de creación de videos educativos sobre salud bucal."
+},
+
+{
+title:"Cuarto Medio aprobado con buen promedio",
+desc:"Logro académico importante durante la educación secundaria."
+}
+
+]
+
+}
+
+}
+
+}).mount("#app")
+
+</script>
+
+</body>
+</html>
